@@ -66,7 +66,8 @@ void main() {
 
     await tester.tap(find.text('Replay introduction'));
     await tester.pump(const Duration(milliseconds: 400));
-    expect(find.byTooltip('Mute intro sound'), findsOneWidget);
+    expect(find.text('Settings'), findsNothing);
+    expect(find.byIcon(Icons.volume_up_rounded), findsOneWidget);
     await tester.pump(const Duration(seconds: 3));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 800));

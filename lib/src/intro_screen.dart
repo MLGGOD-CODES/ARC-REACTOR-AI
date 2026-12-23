@@ -173,29 +173,19 @@ class _IntroScreenState extends State<IntroScreen>
                 ),
               ),
               Positioned(
-                top: 0,
-                left: 0,
-                right: 0,
-                child: SafeArea(
-                  child: Align(
-                    alignment: Alignment.topRight,
-                    child: Padding(
-                      padding: const EdgeInsets.only(top: 8, right: 12),
-                      child: ValueListenableBuilder<bool>(
-                        valueListenable: widget.muted,
-                        builder: (context, isMuted, _) => IconButton(
-                          tooltip: isMuted
-                              ? 'Unmute intro sound'
-                              : 'Mute intro sound',
-                          onPressed: _toggleMute,
-                          color: ArcColors.cyan,
-                          icon: Icon(
-                            isMuted
-                                ? Icons.volume_off_rounded
-                                : Icons.volume_up_rounded,
-                          ),
-                        ),
-                      ),
+                top: MediaQuery.paddingOf(context).top + 8,
+                right: 12,
+                child: ValueListenableBuilder<bool>(
+                  valueListenable: widget.muted,
+                  builder: (context, isMuted, _) => IconButton(
+                    tooltip:
+                        isMuted ? 'Unmute intro sound' : 'Mute intro sound',
+                    onPressed: _toggleMute,
+                    color: ArcColors.cyan,
+                    icon: Icon(
+                      isMuted
+                          ? Icons.volume_off_rounded
+                          : Icons.volume_up_rounded,
                     ),
                   ),
                 ),
