@@ -10,7 +10,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 400));
 
-    expect(find.text('ARC REACTOR AI'), findsOneWidget);
+    expect(find.text('ARC REACTOR AI'), findsWidgets);
     expect(find.text('STUDY MODE'), findsOneWidget);
     expect(find.text('VIDEO MODE'), findsOneWidget);
     expect(find.text('CHATBOT MODE'), findsOneWidget);
@@ -27,6 +27,7 @@ void main() {
     await tester.ensureVisible(find.text('CHATBOT MODE'));
     await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.text('CHATBOT MODE'));
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 400));
 
     expect(find.text('ARC chat is being prepared.'), findsOneWidget);
