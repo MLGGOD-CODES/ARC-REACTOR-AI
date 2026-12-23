@@ -39,6 +39,7 @@ class _IntroScreenState extends State<IntroScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFF050A12),
       body: AnimatedBuilder(
         animation: _controller,
         builder: (context, _) {

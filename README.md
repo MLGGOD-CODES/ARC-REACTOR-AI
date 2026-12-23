@@ -4,7 +4,7 @@
 
 ARC REACTOR AI is an original Flutter Android app foundation for a personal assistant, with a dark cyan-lit interface, animated reactor, and separate Study, Video, and Chatbot workspaces.
 
-> **Current status: early preview (0.1.0).** The intro, dashboard, mode navigation, and transparent “not connected” states are implemented. AI conversations, speech recognition/synthesis, study tools, media generation/editing, OAuth integrations, and a production backend are not implemented. No fake AI output is shown. Do not treat this preview as the complete assistant described in the roadmap.
+> **Current status: early preview (0.1.0).** The app uses an original, light, Muse-inspired interface, a futuristic intro, dashboard, mode navigation, and transparent “not connected” states. It contains no paid gates or simulated AI output. AI conversations, speech recognition/synthesis, study tools, media generation/editing, OAuth integrations, and a production backend are not implemented.
 
 ## Features in this preview
 

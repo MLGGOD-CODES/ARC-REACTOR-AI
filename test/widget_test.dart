@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   testWidgets('shows intro then dashboard with exactly three modes', (tester) async {
     await tester.pumpWidget(const ArcReactorApp());
-    expect(find.text('LOCAL PREVIEW'), findsNothing);
+    expect(find.text('FREE CORE EXPERIENCE'), findsNothing);
     await tester.pump(const Duration(seconds: 2));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
@@ -15,6 +15,7 @@ void main() {
     expect(find.text('VIDEO MODE'), findsOneWidget);
     expect(find.text('CHATBOT MODE'), findsOneWidget);
     expect(find.text('SPEAK'), findsOneWidget);
+    expect(find.text('FREE CORE EXPERIENCE'), findsOneWidget);
   });
 
   testWidgets('mode cards explain that services are not configured', (tester) async {

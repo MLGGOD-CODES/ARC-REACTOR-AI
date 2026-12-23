@@ -125,7 +125,7 @@ class _Header extends StatelessWidget {
             border: Border.all(color: ArcColors.line),
             color: ArcColors.surface,
           ),
-          child: const Icon(Icons.bolt_rounded, color: ArcColors.cyan, size: 23),
+          child: const Icon(Icons.auto_awesome_rounded, color: ArcColors.blue, size: 23),
         ),
         const SizedBox(width: 12),
         const Expanded(
@@ -135,7 +135,7 @@ class _Header extends StatelessWidget {
               Text(
                 'ARC REACTOR AI',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: ArcColors.ink,
                   fontSize: 14,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 1.5,
@@ -143,7 +143,7 @@ class _Header extends StatelessWidget {
               ),
               SizedBox(height: 3),
               Text(
-                'YOUR PERSONAL AI. YOUR DIGITAL WORLD.',
+                'YOUR PERSONAL AI. ALL CORE FEATURES FREE.',
                 style: TextStyle(
                   color: ArcColors.muted,
                   fontSize: 8,
@@ -156,7 +156,7 @@ class _Header extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            Text(time, style: const TextStyle(color: Colors.white, fontSize: 13)),
+            Text(time, style: const TextStyle(color: ArcColors.ink, fontSize: 13)),
             Text(date, style: const TextStyle(color: ArcColors.muted, fontSize: 10)),
           ],
         ),
@@ -184,16 +184,16 @@ class _ConnectionCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
       decoration: BoxDecoration(
-        color: ArcColors.surface,
+        color: ArcColors.surfaceRaised,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: ArcColors.line),
       ),
       child: const Row(
         children: [
-          Icon(Icons.circle, color: Color(0xFFFFC45B), size: 8),
+          Icon(Icons.circle, color: Color(0xFF35C759), size: 8),
           SizedBox(width: 8),
           Text(
-            'LOCAL PREVIEW',
+            'FREE CORE EXPERIENCE',
             style: TextStyle(
               color: ArcColors.muted,
               fontSize: 10,
@@ -203,7 +203,7 @@ class _ConnectionCard extends StatelessWidget {
           ),
           Spacer(),
           Text(
-            'AI SERVICES NOT CONNECTED',
+            'AI PROVIDER: NOT CONFIGURED',
             style: TextStyle(color: ArcColors.muted, fontSize: 9),
           ),
         ],
@@ -227,11 +227,11 @@ class _ReactorPanel extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF0C1A2A), Color(0xFF07111D)],
+          colors: [Color(0xFFFFFFFF), Color(0xFFF7F9FC)],
         ),
         border: Border.all(color: ArcColors.line),
         boxShadow: const [
-          BoxShadow(color: Color(0x18278BFF), blurRadius: 28, spreadRadius: 1),
+          BoxShadow(color: Color(0x14278BFF), blurRadius: 28, spreadRadius: 1),
         ],
       ),
       child: Column(
@@ -295,7 +295,7 @@ class _SectionHeading extends StatelessWidget {
         Text(
           title,
           style: const TextStyle(
-            color: Colors.white,
+            color: ArcColors.ink,
             fontSize: 12,
             fontWeight: FontWeight.w800,
             letterSpacing: 1.5,
@@ -358,7 +358,7 @@ class _ModeCard extends StatelessWidget {
                     Text(
                       title,
                       style: const TextStyle(
-                        color: Colors.white,
+                        color: ArcColors.ink,
                         fontSize: 12,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 0.8,
