@@ -85,12 +85,20 @@ class SettingsScreen extends StatelessWidget {
                   ),
                 ),
                 const Divider(height: 1),
-                ListTile(
-                  leading: const Icon(Icons.replay_rounded, color: ArcColors.blue),
-                  title: const Text('Replay introduction'),
-                  subtitle: const Text('Play the 3-second startup sequence again'),
-                  trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
-                  onTap: onReplayIntro,
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      OutlinedButton.icon(
+                        onPressed: onReplayIntro,
+                        icon: const Icon(Icons.replay_rounded),
+                        label: const Text('Replay introduction'),
+                      ),
+                      const SizedBox(height: 8),
+                      const Text('Play the 3-second startup sequence again'),
+                    ],
+                  ),
                 ),
               ],
             ),
