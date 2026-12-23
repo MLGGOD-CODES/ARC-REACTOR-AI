@@ -1,0 +1,127 @@
+name: Android APK
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Analyze, test, and build APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Generate Android Gradle scaffold
+        shell: bash
+        run: |
+          flutter create \
+            --platforms=android \
+            --project-name=ai \
+            --org=com.arcreactor \
+            "$RUNNER_TEMP/arc-reactor-native"
+          cp -R "$RUNNER_TEMP/arc-reactor-native/android/." android/
+          python3 - <<'PY'
+          from pathlib import Path
+
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          text = manifest.read_text()
+          if 'android:label="ai"' not in text:
+              raise SystemExit("Generated Android manifest label changed; review scaffold.")
+          manifest.write_text(text.replace('android:label="ai"', 'android:label="ARC REACTOR AI"'))
+          PY
+
+      - name: Install Flutter dependencies
+        run: flutter pub get
+
+      - name: Analyze Dart source
+        run: flutter analyze
+
+      - name: Run widget tests
+        run: flutter test --reporter expanded
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Verify APK archive
+        run: |
+          python3 - <<'PY'
+          import zipfile
+          from pathlib import Path
+
+          apk = Path("build/app/outputs/flutter-apk/app-release.apk")
+          if not apk.is_file() or apk.stat().st_size == 0:
+              raise SystemExit(f"APK missing or empty: {apk}")
+          with zipfile.ZipFile(apk) as archive:
+              if archive.testzip() is not None:
+                  raise SystemExit("APK archive is corrupt")
+              names = set(archive.namelist())
+              if "AndroidManifest.xml" not in names or not any(name.endswith(".dex") for name in names):
+                  raise SystemExit("APK is missing its manifest or DEX bytecode")
+          print(f"Verified {apk} ({apk.stat().st_size} bytes)")
+          PY
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ARC-REACTOR-AI-${{ github.ref_name }}
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
+
+  publish-release:
+    name: Publish versioned release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download verified APK
+        uses: actions/download-artifact@v4
+        with:
+          name: ARC-REACTOR-AI-${{ github.ref_name }}
+          path: release
+
+      - name: Prepare release assets
+        shell: bash
+        run: |
+          mv release/app-release.apk "release/ARC-REACTOR-AI-${GITHUB_REF_NAME}.apk"
+          sha256sum "release/ARC-REACTOR-AI-${GITHUB_REF_NAME}.apk" \
+            > "release/ARC-REACTOR-AI-${GITHUB_REF_NAME}.apk.sha256"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          release_args=()
+          if [[ "$GITHUB_REF_NAME" == v0.* ]]; then
+            release_args+=(--prerelease)
+          fi
+          gh release create "$GITHUB_REF_NAME" \
+            "release/ARC-REACTOR-AI-${GITHUB_REF_NAME}.apk" \
+            "release/ARC-REACTOR-AI-${GITHUB_REF_NAME}.apk.sha256" \
+            --target "$GITHUB_SHA" \
+            --title "ARC REACTOR AI ${GITHUB_REF_NAME}" \
+            --generate-notes \
+            "${release_args[@]}"
