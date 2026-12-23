@@ -3,13 +3,22 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import 'arc_theme.dart';
+import 'intro_screen.dart';
 import 'mode_screen.dart';
 import 'reactor.dart';
+import 'settings_screen.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({
+    required this.themeMode,
+    required this.muted,
+    super.key,
+  });
 
   static const routeName = '/home';
+
+  final ValueNotifier<ThemeMode> themeMode;
+  final ValueNotifier<bool> muted;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -44,7 +53,34 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _Header(now: _now),
+              _Header(
+                now: _now,
+                onSettings: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => SettingsScreen(
+                      themeMode: widget.themeMode,
+                      muted: widget.muted,
+                      onReplayIntro: () => Navigator.of(context)
+                          .pushReplacement<void, void>(
+                        PageRouteBuilder<void>(
+                          pageBuilder: (context, animation, secondaryAnimation) =>
+                              IntroScreen(
+                            muted: widget.muted,
+                          ),
+                          transitionsBuilder:
+                              (context, animation, secondaryAnimation, child) =>
+                                  FadeTransition(
+                            opacity: animation,
+                            child: child,
+                          ),
+                          transitionDuration:
+                              const Duration(milliseconds: 250),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
               const SizedBox(height: 20),
               _ConnectionCard(),
               const SizedBox(height: 14),
@@ -106,9 +142,10 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.now});
+  const _Header({required this.now, required this.onSettings});
 
   final DateTime now;
+  final VoidCallback onSettings;
 
   @override
   Widget build(BuildContext context) {
@@ -122,20 +159,20 @@ class _Header extends StatelessWidget {
           height: 42,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            border: Border.all(color: ArcColors.line),
-            color: ArcColors.surface,
+            border: Border.all(color: ArcColors.lineOf(context)),
+            color: ArcColors.surfaceOf(context),
           ),
           child: const Icon(Icons.auto_awesome_rounded, color: ArcColors.blue, size: 23),
         ),
         const SizedBox(width: 12),
-        const Expanded(
+        Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 'ARC REACTOR AI',
                 style: TextStyle(
-                  color: ArcColors.ink,
+                  color: ArcColors.inkOf(context),
                   fontSize: 14,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 1.5,
@@ -145,7 +182,7 @@ class _Header extends StatelessWidget {
               Text(
                 'YOUR PERSONAL AI. ALL CORE FEATURES FREE.',
                 style: TextStyle(
-                  color: ArcColors.muted,
+                  color: ArcColors.mutedOf(context),
                   fontSize: 8,
                   letterSpacing: 0.8,
                 ),
@@ -156,17 +193,15 @@ class _Header extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            Text(time, style: const TextStyle(color: ArcColors.ink, fontSize: 13)),
-            Text(date, style: const TextStyle(color: ArcColors.muted, fontSize: 10)),
+            Text(time, style: TextStyle(color: ArcColors.inkOf(context), fontSize: 13)),
+            Text(date, style: TextStyle(color: ArcColors.mutedOf(context), fontSize: 10)),
           ],
         ),
         const SizedBox(width: 8),
         IconButton(
-          tooltip: 'Settings (not available yet)',
-          onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Settings will be available in a later stage.')),
-          ),
-          icon: const Icon(Icons.settings_outlined, color: ArcColors.muted, size: 20),
+          tooltip: 'Settings',
+          onPressed: onSettings,
+          icon: Icon(Icons.settings_outlined, color: ArcColors.mutedOf(context), size: 20),
         ),
       ],
     );
@@ -184,27 +219,27 @@ class _ConnectionCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
       decoration: BoxDecoration(
-        color: ArcColors.surfaceRaised,
+        color: ArcColors.raisedSurfaceOf(context),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: ArcColors.line),
+        border: Border.all(color: ArcColors.lineOf(context)),
       ),
-      child: const Row(
+      child: Row(
         children: [
-          Icon(Icons.circle, color: Color(0xFF35C759), size: 8),
-          SizedBox(width: 8),
+          const Icon(Icons.circle, color: Color(0xFF35C759), size: 8),
+          const SizedBox(width: 8),
           Text(
             'FREE CORE EXPERIENCE',
             style: TextStyle(
-              color: ArcColors.muted,
+              color: ArcColors.mutedOf(context),
               fontSize: 10,
               fontWeight: FontWeight.w700,
               letterSpacing: 1.1,
             ),
           ),
-          Spacer(),
+          const Spacer(),
           Text(
             'AI PROVIDER: NOT CONFIGURED',
-            style: TextStyle(color: ArcColors.muted, fontSize: 9),
+            style: TextStyle(color: ArcColors.mutedOf(context), fontSize: 9),
           ),
         ],
       ),
@@ -224,31 +259,33 @@ class _ReactorPanel extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(12, 16, 12, 18),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(22),
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFFFFFFFF), Color(0xFFF7F9FC)],
+          colors: ArcColors.isDark(context)
+              ? [const Color(0xFF0C1A2A), const Color(0xFF07111D)]
+              : [const Color(0xFFFFFFFF), const Color(0xFFF7F9FC)],
         ),
-        border: Border.all(color: ArcColors.line),
+        border: Border.all(color: ArcColors.lineOf(context)),
         boxShadow: const [
           BoxShadow(color: Color(0x14278BFF), blurRadius: 28, spreadRadius: 1),
         ],
       ),
       child: Column(
         children: [
-          const Text(
+          Text(
             'SYSTEM READY',
             style: TextStyle(
-              color: ArcColors.cyan,
+              color: ArcColors.blue,
               fontSize: 10,
               letterSpacing: 2.2,
               fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 4),
-          const Text(
+          Text(
             'Your ideas, powered by ARC.',
-            style: TextStyle(color: ArcColors.muted, fontSize: 12),
+            style: TextStyle(color: ArcColors.mutedOf(context), fontSize: 12),
           ),
           const SizedBox(height: 4),
           const ReactorDisplay(size: 176),
@@ -262,7 +299,7 @@ class _ReactorPanel extends StatelessWidget {
               label: const Text('SPEAK'),
               style: FilledButton.styleFrom(
                 backgroundColor: ArcColors.cyan,
-                foregroundColor: ArcColors.background,
+                foregroundColor: ArcColors.darkBackground,
                 padding: const EdgeInsets.symmetric(horizontal: 29, vertical: 14),
                 textStyle: const TextStyle(
                   fontSize: 12,
@@ -294,15 +331,15 @@ class _SectionHeading extends StatelessWidget {
       children: [
         Text(
           title,
-          style: const TextStyle(
-            color: ArcColors.ink,
+          style: TextStyle(
+            color: ArcColors.inkOf(context),
             fontSize: 12,
             fontWeight: FontWeight.w800,
             letterSpacing: 1.5,
           ),
         ),
         const SizedBox(height: 4),
-        Text(subtitle, style: const TextStyle(color: ArcColors.muted, fontSize: 11)),
+        Text(subtitle, style: TextStyle(color: ArcColors.mutedOf(context), fontSize: 11)),
       ],
     );
   }
@@ -326,7 +363,7 @@ class _ModeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: ArcColors.surface,
+      color: ArcColors.surfaceOf(context),
       borderRadius: BorderRadius.circular(16),
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
@@ -337,7 +374,7 @@ class _ModeCard extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: ArcColors.line),
+            border: Border.all(color: ArcColors.lineOf(context)),
           ),
           child: Row(
             children: [
@@ -357,8 +394,8 @@ class _ModeCard extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: const TextStyle(
-                        color: ArcColors.ink,
+                      style: TextStyle(
+                        color: ArcColors.inkOf(context),
                         fontSize: 12,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 0.8,
@@ -367,12 +404,12 @@ class _ModeCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       subtitle,
-                      style: const TextStyle(color: ArcColors.muted, fontSize: 10),
+                      style: TextStyle(color: ArcColors.mutedOf(context), fontSize: 10),
                     ),
                   ],
                 ),
               ),
-              const Icon(Icons.arrow_forward_ios_rounded, color: ArcColors.muted, size: 14),
+              Icon(Icons.arrow_forward_ios_rounded, color: ArcColors.mutedOf(context), size: 14),
             ],
           ),
         ),
@@ -390,17 +427,17 @@ class _EmptyActivityCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
-        color: ArcColors.surface,
+        color: ArcColors.surfaceOf(context),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: ArcColors.line),
+        border: Border.all(color: ArcColors.lineOf(context)),
       ),
-      child: const Row(
+      child: Row(
         children: [
-          Icon(Icons.history_rounded, color: ArcColors.muted, size: 19),
-          SizedBox(width: 10),
+          Icon(Icons.history_rounded, color: ArcColors.mutedOf(context), size: 19),
+          const SizedBox(width: 10),
           Text(
             'No activity yet — choose a mode to begin.',
-            style: TextStyle(color: ArcColors.muted, fontSize: 11),
+            style: TextStyle(color: ArcColors.mutedOf(context), fontSize: 11),
           ),
         ],
       ),

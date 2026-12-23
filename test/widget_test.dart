@@ -1,11 +1,31 @@
 import 'package:arc_reactor_ai/main.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+const _soundChannel = MethodChannel('com.arcreactor.ai/intro_sound');
+final _soundCalls = <MethodCall>[];
+
 void main() {
+  setUp(() {
+    _soundCalls.clear();
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(_soundChannel, (call) async {
+      _soundCalls.add(call);
+      return null;
+    });
+  });
+
+  tearDown(() {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(_soundChannel, null);
+  });
+
   testWidgets('shows intro then dashboard with exactly three modes', (tester) async {
     await tester.pumpWidget(const ArcReactorApp());
     expect(find.text('FREE CORE EXPERIENCE'), findsNothing);
-    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(const Duration(milliseconds: 2999));
+    expect(find.text('STUDY MODE'), findsNothing);
+    await tester.pump(const Duration(milliseconds: 1));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 400));
@@ -18,9 +38,58 @@ void main() {
     expect(find.text('FREE CORE EXPERIENCE'), findsOneWidget);
   });
 
+  testWidgets('settings can replay the intro and change theme', (tester) async {
+    await tester.pumpWidget(const ArcReactorApp());
+    await tester.pump(const Duration(milliseconds: 2999));
+    expect(find.text('STUDY MODE'), findsNothing);
+    await tester.pump(const Duration(milliseconds: 1));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump(const Duration(milliseconds: 400));
+
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Replay introduction'), findsOneWidget);
+
+    await tester.tap(find.text('Dark theme'));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(
+      Theme.of(tester.element(find.text('Replay introduction'))).brightness,
+      Brightness.dark,
+    );
+
+    await tester.tap(find.text('Replay introduction'));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byTooltip('Mute intro sound'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 800));
+    expect(find.text('STUDY MODE'), findsOneWidget);
+  });
+
+  testWidgets('muting the intro disables the power-up sound', (tester) async {
+    await tester.pumpWidget(const ArcReactorApp());
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.tap(find.byTooltip('Mute intro sound'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 1100));
+
+    expect(_soundCalls.any((call) => call.method == 'playPowerUp'), isFalse);
+    expect(
+      _soundCalls.any(
+        (call) =>
+            call.method == 'setMuted' &&
+            (call.arguments as Map<Object?, Object?>)['muted'] == true,
+      ),
+      isTrue,
+    );
+  });
+
   testWidgets('mode cards explain that services are not configured', (tester) async {
     await tester.pumpWidget(const ArcReactorApp());
-    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(const Duration(milliseconds: 2999));
+    expect(find.text('STUDY MODE'), findsNothing);
+    await tester.pump(const Duration(milliseconds: 1));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 400));

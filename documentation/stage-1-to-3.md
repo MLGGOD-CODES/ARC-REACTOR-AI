@@ -15,9 +15,16 @@
 
 ## Stage 3 — Introduction and dashboard
 
-- Added a 2-second introduction with expanding energy rings, brand reveal, and tagline.
+- Added the initial animated introduction with expanding energy rings, brand reveal, and tagline. The sequence was extended to 3 seconds in the intro/settings upgrade below.
 - Added a live local date/time, explicit local-preview / disconnected-service indicators, animated reactor, Speak control, and exactly three mode cards.
 - Mode screens and Speak explain that their services are not configured. They do not fabricate AI, speech, or media results.
+
+## Intro/settings upgrade
+
+- Extended the intro to exactly 3 seconds, with timed point, rotating energy rings, core ignition, logo, tagline, and fade to dashboard.
+- Added an original locally bundled synthesized power-up sound with mute controls on the intro and settings screens.
+- Added settings to replay the intro and change light/dark themes while preserving the existing dashboard and mode routes.
+- Android sound playback is implemented through a small native `SoundPool` method channel; CI overlays the source and sound into its generated Gradle project.
 
 ## Validation status
 

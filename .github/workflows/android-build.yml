@@ -39,6 +39,11 @@ jobs:
             --project-name=ai \
             --org=com.arcreactor \
             "$RUNNER_TEMP/arc-reactor-native"
+          cp android/app/src/main/kotlin/com/arcreactor/ai/MainActivity.kt \
+            "$RUNNER_TEMP/arc-reactor-native/android/app/src/main/kotlin/com/arcreactor/ai/MainActivity.kt"
+          mkdir -p "$RUNNER_TEMP/arc-reactor-native/android/app/src/main/res/raw"
+          cp assets/audio/reactor_power_up.wav \
+            "$RUNNER_TEMP/arc-reactor-native/android/app/src/main/res/raw/reactor_power_up.wav"
           cp -R "$RUNNER_TEMP/arc-reactor-native/android/." android/
           python3 - <<'PY'
           from pathlib import Path

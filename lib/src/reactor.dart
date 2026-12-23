@@ -133,9 +133,9 @@ class _ReactorPainter extends CustomPainter {
       Paint()
         ..shader = RadialGradient(
           colors: [
-            Colors.white.withValues(alpha: 0.2 + energy * 0.8),
-            ArcColors.cyan.withValues(alpha: 0.2 + energy * 0.8),
-            ArcColors.blue.withValues(alpha: (0.2 + energy * 0.8) * 0.85),
+            Colors.white.withValues(alpha: energy),
+            ArcColors.cyan.withValues(alpha: energy),
+            ArcColors.blue.withValues(alpha: energy * 0.85),
           ],
         ).createShader(Rect.fromCircle(center: center, radius: radius * 0.43)),
     );
@@ -143,7 +143,7 @@ class _ReactorPainter extends CustomPainter {
       center,
       radius * 0.49,
       Paint()
-        ..color = ArcColors.cyan.withValues(alpha: (0.2 + energy * 0.8) * 0.8)
+        ..color = ArcColors.cyan.withValues(alpha: energy * 0.8)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.5,
     );

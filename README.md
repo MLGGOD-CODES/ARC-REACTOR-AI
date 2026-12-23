@@ -4,11 +4,13 @@
 
 ARC REACTOR AI is an original Flutter Android app foundation for a personal assistant, with a dark cyan-lit interface, animated reactor, and separate Study, Video, and Chatbot workspaces.
 
-> **Current status: early preview (0.1.0).** The app uses an original, light, Muse-inspired interface, a futuristic intro, dashboard, mode navigation, and transparent “not connected” states. It contains no paid gates or simulated AI output. AI conversations, speech recognition/synthesis, study tools, media generation/editing, OAuth integrations, and a production backend are not implemented.
+> **Current status: early preview (0.1.0).** The app includes a 3-second cinematic startup, replay/mute controls, theme settings, an original light/dark interface, a dashboard, and mode navigation. It contains no paid gates or simulated AI output. AI conversations, speech recognition/synthesis, study tools, media generation/editing, OAuth integrations, and a production backend are not implemented.
 
 ## Features in this preview
 
-- Two-second animated introduction and original Arc Reactor-style artwork rendered in Flutter.
+- Three-second animated introduction and original Arc Reactor-style artwork rendered in Flutter.
+- Original synthesized reactor power-up sound, with mute controls in the intro and settings.
+- Settings for replaying the intro and switching light/dark themes.
 - Responsive dark dashboard, local date/time, and exactly three main mode cards.
 - Mode screens explain which services are not configured.
 - The Speak control does not request microphone access or pretend to listen.
@@ -47,6 +49,11 @@ Install Flutter stable and Android SDK command-line/build tools, then from the r
 
 ```sh
 flutter create --platforms=android --project-name=ai --org=com.arcreactor /tmp/arc-reactor-native
+cp android/app/src/main/kotlin/com/arcreactor/ai/MainActivity.kt \
+  /tmp/arc-reactor-native/android/app/src/main/kotlin/com/arcreactor/ai/MainActivity.kt
+mkdir -p /tmp/arc-reactor-native/android/app/src/main/res/raw
+cp assets/audio/reactor_power_up.wav \
+  /tmp/arc-reactor-native/android/app/src/main/res/raw/reactor_power_up.wav
 cp -R /tmp/arc-reactor-native/android/. android/
 flutter pub get
 flutter analyze

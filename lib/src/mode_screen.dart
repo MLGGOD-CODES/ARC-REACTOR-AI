@@ -34,7 +34,7 @@ class ModeScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: ArcColors.background,
+        backgroundColor: ArcColors.backgroundOf(context),
         title: Text(
           details.$1,
           style: const TextStyle(fontSize: 14, letterSpacing: 1.2),
@@ -47,9 +47,9 @@ class ModeScreen extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
-              color: ArcColors.surface,
+              color: ArcColors.surfaceOf(context),
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: ArcColors.line),
+              border: Border.all(color: ArcColors.lineOf(context)),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
