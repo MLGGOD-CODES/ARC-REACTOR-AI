@@ -6,6 +6,8 @@ void main() {
     await tester.pumpWidget(const ArcReactorApp());
     expect(find.text('LOCAL PREVIEW'), findsNothing);
     await tester.pump(const Duration(seconds: 2));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 400));
 
     expect(find.text('ARC REACTOR AI'), findsOneWidget);
@@ -18,6 +20,8 @@ void main() {
   testWidgets('mode cards explain that services are not configured', (tester) async {
     await tester.pumpWidget(const ArcReactorApp());
     await tester.pump(const Duration(seconds: 2));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 400));
 
     await tester.ensureVisible(find.text('CHATBOT MODE'));
