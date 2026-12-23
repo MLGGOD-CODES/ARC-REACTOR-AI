@@ -109,10 +109,8 @@ class _IntroScreenState extends State<IntroScreen>
                                 blurRadius: 18,
                                 spreadRadius: 5,
                               ),
-                              ],
                             ),
                           ),
-                        ),
                       )
                     else
                       Transform.scale(
@@ -195,7 +193,8 @@ class _IntroScreenState extends State<IntroScreen>
               ),
               ],
             ),
-          );
+            ),
+          )
         },
       ),
     );
