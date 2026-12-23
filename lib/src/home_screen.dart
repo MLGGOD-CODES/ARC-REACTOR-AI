@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import 'arc_theme.dart';
-import 'intro_screen.dart';
 import 'mode_screen.dart';
 import 'reactor.dart';
 import 'settings_screen.dart';
@@ -55,31 +54,8 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               _Header(
                 now: _now,
-                onSettings: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => SettingsScreen(
-                      themeMode: widget.themeMode,
-                      muted: widget.muted,
-                      onReplayIntro: () => Navigator.of(context)
-                          .pushReplacement<void, void>(
-                        PageRouteBuilder<void>(
-                          pageBuilder: (context, animation, secondaryAnimation) =>
-                              IntroScreen(
-                            muted: widget.muted,
-                          ),
-                          transitionsBuilder:
-                              (context, animation, secondaryAnimation, child) =>
-                                  FadeTransition(
-                            opacity: animation,
-                            child: child,
-                          ),
-                          transitionDuration:
-                              const Duration(milliseconds: 250),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
+                onSettings: () =>
+                    Navigator.of(context).pushNamed(SettingsScreen.routeName),
               ),
               const SizedBox(height: 20),
               _ConnectionCard(),

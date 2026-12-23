@@ -48,8 +48,9 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 400));
 
-    await tester.tap(find.byTooltip('Settings'));
+    await tester.tap(find.byIcon(Icons.settings_outlined));
     await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Settings'), findsOneWidget);
     expect(find.text('Replay introduction'), findsOneWidget);
 
     await tester.tap(find.text('Dark theme'));
@@ -71,7 +72,7 @@ void main() {
   testWidgets('muting the intro disables the power-up sound', (tester) async {
     await tester.pumpWidget(const ArcReactorApp());
     await tester.pump(const Duration(milliseconds: 100));
-    await tester.tap(find.byTooltip('Mute intro sound'));
+    await tester.tap(find.byIcon(Icons.volume_up_rounded));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 1100));
 

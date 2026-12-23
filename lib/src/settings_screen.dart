@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'arc_theme.dart';
 
 class SettingsScreen extends StatelessWidget {
+  static const routeName = '/settings';
   static const _soundChannel = MethodChannel('com.arcreactor.ai/intro_sound');
 
   const SettingsScreen({
