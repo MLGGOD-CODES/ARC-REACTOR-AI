@@ -56,7 +56,8 @@ void main() {
     expect(find.text('Settings'), findsOneWidget);
     expect(find.text('Replay introduction'), findsOneWidget);
 
-    await tester.tap(find.byType(Switch).first);
+    await tester.tap(find.widgetWithText(SwitchListTile, 'Dark theme'));
+    await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
     expect(
       Theme.of(tester.element(find.text('Replay introduction'))).brightness,
