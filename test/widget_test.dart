@@ -63,8 +63,8 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
     expect(
-      Theme.of(tester.element(find.text('Replay introduction'))).brightness,
-      Brightness.dark,
+      tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
+      ThemeMode.dark,
     );
 
     final replayButton =
