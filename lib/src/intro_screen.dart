@@ -87,114 +87,119 @@ class _IntroScreenState extends State<IntroScreen>
             child: Stack(
               alignment: Alignment.center,
               children: [
-              const Positioned.fill(child: _StarField()),
-              Opacity(
-                opacity: contentOpacity,
-                child: SizedBox.expand(
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                    if (progress < 1 / 6)
-                      Opacity(
-                        opacity: (progress * 6).clamp(0, 1).toDouble(),
-                        child: Container(
-                          width: 7,
-                          height: 7,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: ArcColors.cyan,
-                            boxShadow: [
-                              BoxShadow(
-                                color: ArcColors.blue.withValues(alpha: 0.8),
-                                blurRadius: 18,
-                                spreadRadius: 5,
-                              ),
-                            ),
-                          ),
-                      )
-                    else
-                      Transform.scale(
-                        scale: 0.72 + ringsProgress * 0.28,
-                        child: ReactorDisplay(
-                          size: 212,
-                          energy: coreEnergy,
-                          ringsProgress: ringsProgress,
-                        ),
-                      ),
-                    Positioned(
-                      top: MediaQuery.sizeOf(context).height * 0.68,
-                      left: 20,
-                      right: 20,
-                      child: Column(
-                        children: [
+                const Positioned.fill(child: _StarField()),
+                Opacity(
+                  opacity: contentOpacity,
+                  child: SizedBox.expand(
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        if (progress < 1 / 6)
                           Opacity(
-                            opacity: ((progress - 0.5) / 0.12)
-                                .clamp(0, 1)
-                                .toDouble(),
-                            child: const Text(
-                              'ARC REACTOR AI',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 24,
-                                fontWeight: FontWeight.w800,
-                                letterSpacing: 4,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          Opacity(
-                            opacity: ((progress - 2 / 3) * 12)
-                                .clamp(0, 1)
-                                .toDouble(),
-                            child: const Text(
-                              'YOUR PERSONAL AI ASSISTANT',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
+                            opacity: (progress * 6).clamp(0, 1).toDouble(),
+                            child: Container(
+                              width: 7,
+                              height: 7,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
                                 color: ArcColors.cyan,
-                                fontSize: 11,
-                                letterSpacing: 2.1,
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: ArcColors.blue.withValues(alpha: 0.8),
+                                    blurRadius: 18,
+                                    spreadRadius: 5,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          )
+                        else
+                          Transform.scale(
+                            scale: 0.72 + ringsProgress * 0.28,
+                            child: ReactorDisplay(
+                              size: 212,
+                              energy: coreEnergy,
+                              ringsProgress: ringsProgress,
+                            ),
+                          ),
+                        Positioned(
+                          top: MediaQuery.sizeOf(context).height * 0.68,
+                          left: 20,
+                          right: 20,
+                          child: Column(
+                            children: [
+                              Opacity(
+                                opacity: ((progress - 0.5) / 0.12)
+                                    .clamp(0, 1)
+                                    .toDouble(),
+                                child: const Text(
+                                  'ARC REACTOR AI',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 24,
+                                    fontWeight: FontWeight.w800,
+                                    letterSpacing: 4,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              Opacity(
+                                opacity: ((progress - 2 / 3) * 12)
+                                    .clamp(0, 1)
+                                    .toDouble(),
+                                child: const Text(
+                                  'YOUR PERSONAL AI ASSISTANT',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: ArcColors.cyan,
+                                    fontSize: 11,
+                                    letterSpacing: 2.1,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Positioned(
+                          top: 0,
+                          bottom: 0,
+                          child: IgnorePointer(
+                            child: Opacity(
+                              opacity:
+                                  (0.25 + progress * 0.45).clamp(0, 1).toDouble(),
+                              child: Container(
+                                width: 1,
+                                color: ArcColors.cyan,
                               ),
                             ),
                           ),
-                        ],
-                      ),
-                    ),
-                    Positioned(
-                      top: 0,
-                      bottom: 0,
-                      child: IgnorePointer(
-                        child: Opacity(
-                          opacity: (0.25 + progress * 0.45).clamp(0, 1).toDouble(),
-                          child: Container(width: 1, color: ArcColors.cyan),
                         ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Positioned(
-                top: MediaQuery.paddingOf(context).top + 8,
-                right: 12,
-                child: ValueListenableBuilder<bool>(
-                  valueListenable: widget.muted,
-                  builder: (context, isMuted, _) => IconButton(
-                    tooltip:
-                        isMuted ? 'Unmute intro sound' : 'Mute intro sound',
-                    onPressed: _toggleMute,
-                    color: ArcColors.cyan,
-                    icon: Icon(
-                      isMuted
-                          ? Icons.volume_off_rounded
-                          : Icons.volume_up_rounded,
+                      ],
                     ),
                   ),
                 ),
-              ),
+                Positioned(
+                  top: MediaQuery.paddingOf(context).top + 8,
+                  right: 12,
+                  child: ValueListenableBuilder<bool>(
+                    valueListenable: widget.muted,
+                    builder: (context, isMuted, _) => IconButton(
+                      tooltip:
+                          isMuted ? 'Unmute intro sound' : 'Mute intro sound',
+                      onPressed: _toggleMute,
+                      color: ArcColors.cyan,
+                      icon: Icon(
+                        isMuted
+                            ? Icons.volume_off_rounded
+                            : Icons.volume_up_rounded,
+                      ),
+                    ),
+                  ),
+                ),
               ],
             ),
-            ),
-          )
+          );
         },
       ),
     );
