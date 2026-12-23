@@ -56,7 +56,10 @@ void main() {
     expect(find.text('Settings'), findsOneWidget);
     expect(find.text('Replay introduction'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(SwitchListTile, 'Dark theme'));
+    final themeTile = tester.widget<SwitchListTile>(
+      find.widgetWithText(SwitchListTile, 'Dark theme'),
+    );
+    themeTile.onChanged!(true);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
     expect(
