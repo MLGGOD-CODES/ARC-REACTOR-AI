@@ -83,15 +83,17 @@ class _IntroScreenState extends State<IntroScreen>
               ((progress - 1 / 3) * 6).clamp(0, 1).toDouble();
           final contentOpacity =
               (1 - ((progress - 0.88) / 0.12).clamp(0, 1)).toDouble();
-          return Stack(
-            alignment: Alignment.center,
-            children: [
+          return SizedBox.expand(
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
               const Positioned.fill(child: _StarField()),
               Opacity(
                 opacity: contentOpacity,
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
+                child: SizedBox.expand(
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
                     if (progress < 1 / 6)
                       Opacity(
                         opacity: (progress * 6).clamp(0, 1).toDouble(),
@@ -107,7 +109,8 @@ class _IntroScreenState extends State<IntroScreen>
                                 blurRadius: 18,
                                 spreadRadius: 5,
                               ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                       )
@@ -190,7 +193,8 @@ class _IntroScreenState extends State<IntroScreen>
                   ),
                 ),
               ),
-            ],
+              ],
+            ),
           );
         },
       ),

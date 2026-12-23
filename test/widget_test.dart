@@ -64,7 +64,12 @@ void main() {
       Brightness.dark,
     );
 
-    await tester.tap(find.text('Replay introduction'));
+    final replayTile = find.ancestor(
+      of: find.text('Replay introduction'),
+      matching: find.byType(ListTile),
+    );
+    await tester.ensureVisible(replayTile);
+    await tester.tap(replayTile);
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('Settings'), findsNothing);
     expect(find.byIcon(Icons.volume_up_rounded), findsOneWidget);
