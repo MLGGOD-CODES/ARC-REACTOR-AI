@@ -56,7 +56,7 @@ void main() {
     expect(find.text('Settings'), findsOneWidget);
     expect(find.text('Replay introduction'), findsOneWidget);
 
-    await tester.tap(find.text('Dark theme'));
+    await tester.tap(find.byType(Switch).first);
     await tester.pump(const Duration(milliseconds: 100));
     expect(
       Theme.of(tester.element(find.text('Replay introduction'))).brightness,
@@ -76,7 +76,6 @@ void main() {
     await tester.pumpWidget(const ArcReactorApp());
     await tester.pump(const Duration(milliseconds: 100));
     final muteButton = find.byIcon(Icons.volume_up_rounded);
-    await tester.ensureVisible(muteButton);
     await tester.tap(muteButton);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 1100));

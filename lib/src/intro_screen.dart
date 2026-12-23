@@ -172,7 +172,9 @@ class _IntroScreenState extends State<IntroScreen>
                   ],
                 ),
               ),
-              Positioned.fill(
+              Positioned(
+                top: 0,
+                right: 0,
                 child: SafeArea(
                   child: Align(
                     alignment: Alignment.topRight,
